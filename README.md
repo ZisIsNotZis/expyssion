@@ -4,6 +4,8 @@ English · [简体中文](README.zh-CN.md)
 
 # expyssion
 
+**项目状态 · 未完成（2026-11-26）**。v1 规格与运行时已交付；清洁检出按 README 94 过 1 失败，NumPy 未声明。临时补依赖后 95/95，expy Fibonacci 输出 55。 修复可重跑的 v1 依赖与推荐命令；Python 向后兼容仍按用户既定暂缓。
+
 **Everything is an expression; everything is a call.**
 
 **A Python-hosted language where control flow is ordinary functions — `yield` and `return` cross lambda boundaries, with no keywords, no generator type, and no depth parameter.**
