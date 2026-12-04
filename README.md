@@ -4,7 +4,7 @@ English · [简体中文](README.zh-CN.md)
 
 # expyssion
 
-**v1 status:** The specification and runtime are delivered. This update declares the previously missing NumPy test dependency and uses the lock in the quickstart. See the [scoped verification receipt](COMPLETION.md) for the checks and their limits. Python backward-compatibility work remains deferred.
+**Completed:** Frozen v1 specification and runtime. The locked full suite passed all 95 tests on Linux x86-64 (WSL2), CPython 3.12.16; see the [verification receipt](COMPLETION.md) for the setup and limits. Python 3.12+ is required; backward-compatibility work remains deferred.
 
 **Everything is an expression; everything is a call.**
 
