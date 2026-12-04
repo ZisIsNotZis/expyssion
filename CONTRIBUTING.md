@@ -13,12 +13,12 @@ expyssion v1 is a closed milestone: the spec in [`LANGUAGE.md`](LANGUAGE.md) is 
 Requires Python 3.12+ and [uv](https://docs.astral.sh/uv/).
 
 ```sh
-uv sync --group dev
-uv run pytest
-uv run python docs/verify_corpus.py
+uv sync --locked --group dev
+uv run --locked pytest
+uv run --locked python docs/verify_corpus.py
 ```
 
-Run a program with `uv run expy <file.expy>`. The end-to-end fixtures live in [`tests/programs/`](tests/programs/).
+Run a program with `uv run --locked expy <file.expy>`. The end-to-end fixtures live in [`tests/programs/`](tests/programs/).
 
 ## Pull requests
 

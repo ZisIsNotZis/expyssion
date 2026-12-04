@@ -4,7 +4,7 @@ English · [简体中文](README.zh-CN.md)
 
 # expyssion
 
-**项目状态 · 未完成（2026-11-26）**。v1 规格与运行时已交付；清洁检出按 README 94 过 1 失败，NumPy 未声明。临时补依赖后 95/95，expy Fibonacci 输出 55。 修复可重跑的 v1 依赖与推荐命令；Python 向后兼容仍按用户既定暂缓。
+**v1 status:** The specification and runtime are delivered. This update declares the previously missing NumPy test dependency and uses the lock in the quickstart. See the [scoped verification receipt](COMPLETION.md) for the checks and their limits. Python backward-compatibility work remains deferred.
 
 **Everything is an expression; everything is a call.**
 
@@ -19,12 +19,14 @@ Requires Python 3.12+ and [uv](https://docs.astral.sh/uv/).
 ```sh
 git clone https://github.com/ZisIsNotZis/expyssion.git
 cd expyssion
-uv sync --group dev
-uv run expy tests/programs/febonacci.expy   # prints 55
-uv run pytest                               # full suite
+uv sync --locked --group dev
+uv run --locked expy tests/programs/febonacci.expy   # prints 55
+uv run --locked pytest                               # full suite
 ```
 
-Without uv, install into a Python environment:
+The `dev` group includes pytest and NumPy for the test suite and the NumPy interop example. NumPy is not needed to run Fibonacci or other programs that do not import it.
+
+Without uv, install the runtime only into a Python environment:
 
 ```sh
 python -m pip install .
@@ -90,14 +92,14 @@ The execution model is normative; the interpreter is one implementation of it. A
 ## How to develop
 
 ```sh
-uv sync --group dev
-uv run pytest
-uv run python docs/verify_corpus.py   # semantic-equivalence corpus
+uv sync --locked --group dev
+uv run --locked pytest
+uv run --locked python docs/verify_corpus.py   # semantic-equivalence corpus
 ```
 
 - The spec is the source of truth: change `LANGUAGE.md` and the corpus together.
 - The design record lives in [`wayfinder/`](wayfinder/); rationale belongs in [`docs/adr/`](docs/adr/).
-- Run programs with `uv run expy <file.expy>`; unit and end-to-end tests live in [`tests/`](tests/).
+- Run programs with `uv run --locked expy <file.expy>`; unit and end-to-end tests live in [`tests/`](tests/).
 
 ## How to contribute
 

@@ -4,6 +4,8 @@
 
 # expyssion
 
+**v1 状态：**规格与运行时已交付。本次补齐此前未声明的 NumPy 测试依赖，快速开始命令使用锁文件。已验证的项目和限制见[验收回执](COMPLETION.md)。Python 向后兼容仍暂缓。
+
 **一切都是表达式，一切都是调用。**
 
 **一门托管在 Python 上的语言：控制结构就是普通函数——`yield` 与 `return` 能跨 lambda 边界，没有关键字、没有生成器类型，也不需要 depth 参数。**
@@ -17,12 +19,14 @@
 ```sh
 git clone https://github.com/ZisIsNotZis/expyssion.git
 cd expyssion
-uv sync --group dev
-uv run expy tests/programs/febonacci.expy   # 输出 55
-uv run pytest                               # 完整测试套件
+uv sync --locked --group dev
+uv run --locked expy tests/programs/febonacci.expy   # 输出 55
+uv run --locked pytest                               # 完整测试套件
 ```
 
-不用 uv 时，可以直接安装到 Python 环境：
+`dev` 组包含测试套件和 NumPy 互操作示例所需的 pytest 与 NumPy。斐波那契示例和其他不导入 NumPy 的程序不需要 NumPy。
+
+不用 uv 时，可以只把运行时安装到 Python 环境：
 
 ```sh
 python -m pip install .
@@ -88,14 +92,14 @@ list (for nums x:
 ## 开发方式
 
 ```sh
-uv sync --group dev
-uv run pytest
-uv run python docs/verify_corpus.py   # 语义等价语料
+uv sync --locked --group dev
+uv run --locked pytest
+uv run --locked python docs/verify_corpus.py   # 语义等价语料
 ```
 
 - 规范是唯一事实来源：修改 `LANGUAGE.md` 时要同步更新语料。
 - 设计记录在 [`wayfinder/`](wayfinder/)；取舍理由写在 [`docs/adr/`](docs/adr/)。
-- 用 `uv run expy <file.expy>` 运行程序；单元测试和端到端测试在 [`tests/`](tests/)。
+- 用 `uv run --locked expy <file.expy>` 运行程序；单元测试和端到端测试在 [`tests/`](tests/)。
 
 ## 参与贡献
 
