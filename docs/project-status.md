@@ -17,7 +17,7 @@ development is planned unless the project's inputs or goals change.
   Python-transpilation story; rationale in [`adr/`](adr/).
 - Implementation: `src/` (lexer, parser, sync-point machine on greenlets,
   evaluator, stdlib) and the `expy` CLI.
-- Tests: `tests/` — `uv run pytest` (95 passed on 2026-09-29).
+- Tests: [locked suite receipt](../COMPLETION.md) and [local verification dashboard](dashboard.html).
 - Design record: [`../wayfinder/`](../wayfinder/) — 16 tickets resolved.
 
 ## Deferred

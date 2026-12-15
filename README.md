@@ -1,4 +1,4 @@
-English · [简体中文](README.zh-CN.md)
+English · [简体中文](README.zh-CN.md) · [Project dashboard (中文)](docs/dashboard.html)
 
 <p align="center"><img src="docs/logo.svg" alt="expyssion" width="460"></p>
 

@@ -1,4 +1,4 @@
-[English](README.md) · 简体中文
+[English](README.md) · 简体中文 · [项目看板](docs/dashboard.html)
 
 <p align="center"><img src="docs/logo.svg" alt="expyssion" width="460"></p>
 

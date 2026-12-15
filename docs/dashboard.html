@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>expyssion · v1 项目看板</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1050px;padding:0 5% 48px;color:#172e32;background:#faf9f3;font:16px/1.8 system-ui,sans-serif}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}header,footer{padding:22px 0;font:14px monospace}header,section{border-bottom:1px solid #bccac3}a{color:#006a62;text-underline-offset:4px}
+section{padding:32px 0}h1,h2,p{margin:0 0 14px}h1{font-size:clamp(32px,5vw,56px);line-height:1.3;letter-spacing:-.04em}h2{font-size:23px}small,b{color:#006a62}small{display:block;font:bold 14px monospace;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}pre{margin:0;background:#16393b;color:#f7f7e7;padding:20px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.9 monospace}em{color:#ffcb7c;font-style:normal}
+.flow{display:flex;gap:8px;align-items:center;margin:20px 0;justify-content:space-between}.flow span{flex:1;text-align:center;background:#dcefe6;padding:12px 2px;border-radius:6px}
+.bar{display:flex;height:18px;gap:3px;margin:14px 0}.bar i{background:var(--c);flex:var(--n)}.row{font-size:14px}summary{cursor:pointer;font-weight:bold;padding:12px 0}details{margin-top:12px}footer{line-height:2}
+@media(max-width:680px){.grid{grid-template-columns:1fr}.flow{font-size:13px;gap:4px}section{padding:24px 0}}
+</style>
+<header><strong>expyssion / v1</strong><span>2026-12-15 · 本地验收快照</span></header>
+<main>
+<section>
+<small>● 规范冻结 · 复验通过</small>
+<h1>把控制流写成函数</h1>
+<p>如果 <code>if</code> 只是一次函数调用，分支里还能提前返回吗？expyssion 用一个运行在 Python 上的表达式语言验证了这个想法。你可以像传递数据一样传递分支，也可以重新定义 <code>if</code>。</p>
+<div class="grid">
+<pre>guard= x:
+  if x&lt; 0 (: <em>return 0</em>)
+  x* 2
+print (guard -5)   <em># 0</em>
+print (guard 3)    <em># 6</em></pre>
+<div><b>读懂这五行</b><p>冒号创建匿名函数。输入 −5 时，<code>if</code> 调用括号里的分支。直接作为参数创建的函数让 <code>return</code> 穿过，直到赋值给 guard 的函数接住它。输入 3 时跳过分支，最后一行乘法给出 6。</p><a href="../tests/programs/guard.expy">查看示例源文件 ↗</a></div>
+</div>
+</section>
+<section>
+<small>01 / 工作原理</small>
+<h2>谁接住 yield 送出的值？</h2>
+<p>解释器用 greenlet 暂停和恢复调用。每次调用在语义上都有一个同步点，值沿调用链向上传递，最近的活跃处理器接收它，再恢复生产者。</p>
+<div class="flow"><span>生成<br>0 … 99</span>→<span>筛选<br>3 的倍数</span>→<span>yield<br>平方值</span>→<span>list<br>34 项</span></div>
+<p><a href="../tests/programs/pipeline.expy">管道示例</a>中，内层 for 接收原始数字，外层 list 收集平方值。本次用 Python API 读取到 [0, 9, 36, 81, …, 9801]。示例没有调用 print，命令行运行时不会显示列表。</p>
+<b>适用边界</b>　没有处理器时，yield 会报错。缺少同步点的原生回调也不能透传 yield。
+</section>
+<section>
+<small>02 / 验收证据 · b544093</small>
+<h2>95 / 95 项通过 · pytest 用时 1.49 秒</h2>
+<div class="bar" aria-hidden="true"><i style="--n:50;--c:#006c63"></i><i style="--n:27;--c:#51a694"></i><i style="--n:13;--c:#dc963c"></i><i style="--n:5;--c:#735a89"></i></div>
+<div class="row"><strong>语义 50</strong><span>语法解析 27</span><span>词法 13</span><span>端到端 5</span></div>
+<p>从当前提交恢复全部 55 个缺失文件后，在 Linux x86-64、CPython 3.12.16 新环境中离线安装。递归示例打印 55。另有 40 项<a href="verify_corpus.py">手工转译检查</a>通过，用于核对规范示例，不能替代解释器测试。</p>
+<details open><summary>在项目根目录复验 · 需要 uv 和 Python 3.12+</summary>
+<pre>uv sync --locked --group dev
+uv run --locked expy tests/programs/febonacci.expy
+uv run --locked pytest
+uv run --locked python docs/verify_corpus.py</pre>
+</details>
+</section>
+<section>
+<small>03 / 决策与协作</small>
+<div class="grid"><div><h2>维持 v1 冻结</h2>本轮复用了依赖缓存，没有调用模型或变更运行时。当前没有进行中的实验，也无需用户协助。若发现行为偏离规范，请保留最小程序、预期与实际输出及 Python 版本。</div>
+<div><h2>仍需证据的范围</h2>本次结果不能证明冷缓存安装可复现，也未覆盖其他 Python 版本和系统。若扩大支持范围，优先在目标环境从空缓存执行同一组命令，区分构建失败与语义差异。</div></div>
+</section>
+</main>
+<footer><a href="../README.zh-CN.md">中文指南</a><a href="../LANGUAGE.md">语言规范</a><a href="adr/0001-sync-point-effect-machine.md">设计取舍</a><a href="../COMPLETION.md">历史验收记录</a></footer>
+</html>
